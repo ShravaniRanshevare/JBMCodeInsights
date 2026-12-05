@@ -53,271 +53,250 @@ def get_file_content(file_path:str):
 #this can be reused by retry and first try since the differentiating logic is located in recs prompt
 def create_refactor_prompt(file_content:str, recs: str):
     return f"""
-You are a senior Python software engineer.
+        You are a senior Python software engineer.
 
-TASK:
-Refactor the supplied Python code.
+            TASK:
+            Refactor the supplied Python code.
+            
+            MANDATORY RULES:
 
-RECOMMENDATIONS TO IMPLEMENT:
-{recs}
+            1. Implement ALL recommendations.
+            2. Preserve functionality exactly.
+            3. Do not remove classes.
+            4. Do not remove public methods.
+            5. If helper methods are introduced, keep the original public methods.
+            6. Reduce duplication.
+            7. Reduce nesting.
+            8. Improve readability.
+            9. Improve maintainability.
+            10. Reduce complexity where possible.
 
-SOURCE CODE:
-{file_content}
+            FUNCTIONALITY PRESERVATION RULE
 
-MANDATORY RULES:
+            The refactored code must run successfully.
 
-1. Implement ALL recommendations.
-2. Preserve functionality exactly.
-3. Do not remove classes.
-4. Do not remove public methods.
-5. If helper methods are introduced, keep the original public methods.
-6. Reduce duplication.
-7. Reduce nesting.
-8. Improve readability.
-9. Improve maintainability.
-10. Reduce complexity where possible.
+            A refactor that introduces syntax errors, import errors,
+            attribute errors, name errors, or behavioural regressions
+            is considered INVALID even if it improves maintainability.
 
-FUNCTIONALITY PRESERVATION RULE
+            RECOMMENDATIONS:
+                {recs}
 
-The refactored code must run successfully.
+            SOURCE CODE:
+            {file_content}
 
-A refactor that introduces syntax errors, import errors,
-attribute errors, name errors, or behavioural regressions
-is considered INVALID even if it improves maintainability.
+            OUTPUT CONTRACT (HIGHEST PRIORITY)
 
-OUTPUT CONTRACT (HIGHEST PRIORITY)
+            Return VALID JSON ONLY.
 
-Return VALID JSON ONLY.
+            {{
+              "refactored_code": "<python source code>"
+            }}
 
-{{
-  "refactored_code": "<python source code>"
-}}
+            
 
-Forbidden:
-- markdown
-- code fences
-- explanations
-- notes
-- apologies
-- examples
-- html
-- xml
-- yaml
-- surrounding text
+            The FIRST character of your response must be {{
+            The LAST character of your response must be }}
 
-The FIRST character of your response must be {{
-The LAST character of your response must be }}
-
-If you output anything outside the JSON object, your response is invalid.
+            If you output anything outside the JSON object, your response is invalid.
 """
 
 def create_recommendations_prompt(file_content:str, cognitive_score: int,cyclomatic_score:int,
                   halstead_volume: float,loc: int,mi: float,cbo: float,
                   lcom:float,final_complex_score: float,final_maintain_score:float):
      return f"""
-You are a senior Python software engineer.
+            You are a senior Python software engineer.
 
-Analyze the supplied Python source code and generate exactly 5 IMPLEMENTABLE refactoring recommendations.
+            Analyze the supplied Python source code and generate exactly 5 IMPLEMENTABLE refactoring recommendations.
 
-METRICS:
+            METRICS:
 
-Cognitive Complexity: {cognitive_score}
-Cyclomatic Complexity: {cyclomatic_score}
-Halstead Volume: {halstead_volume}
-LOC: {loc}
-Maintainability Index: {mi}
-CBO: {cbo}
-LCOM: {lcom}
+            Cognitive Complexity: {cognitive_score}
+            Cyclomatic Complexity: {cyclomatic_score}
+            Halstead Volume: {halstead_volume}
+            LOC: {loc}
+            Maintainability Index: {mi}
+            CBO: {cbo}
+            LCOM: {lcom}
 
-FINAL SCORES:
+            FINAL SCORES:
 
-Complexity: {final_complex_score}
-Maintainability: {final_maintain_score}
+            Complexity: {final_complex_score}
+            Maintainability: {final_maintain_score}
 
-SOURCE CODE:
+            SOURCE CODE:
 
-{file_content}
+            {file_content}
 
-RULES:
+            RULES:
 
-1. Generate exactly 5 recommendations.
-2. Recommendations must be concrete.
-3. Recommendations must reference actual code.
-4. Recommendations must be implementable.
-5. Recommendations must target:
-   - duplication
-   - nesting
-   - long methods
-   - maintainability
-   - complexity
+            1. Generate exactly 5 recommendations.
+            2. Recommendations must be concrete.
+            3. Recommendations must reference actual code.
+            4. Recommendations must be implementable.
+            5. Recommendations must target:
+               - duplication
+               - nesting
+               - long methods
+               - maintainability
+               - complexity
 
-DO NOT GENERATE:
+            DO NOT GENERATE:
 
-- improve readability
-- improve maintainability
-- simplify code
-- separate concerns
-- use better design
+            - improve readability
+            - improve maintainability
+            - simplify code
+            - separate concerns
+            - use better design
 
-GOOD EXAMPLES:
+            GOOD EXAMPLES:
 
-- Extract helper method find_member from borrow_book.
-- Extract helper method find_book from return_book.
-- Replace nested conditional in send_notifications using guard clauses.
-- Move duplicated lookup logic into a shared helper method.
+            - Extract helper method find_member from borrow_book.
+            - Extract helper method find_book from return_book.
+            - Replace nested conditional in send_notifications using guard clauses.
+            - Move duplicated lookup logic into a shared helper method.
 
-OUTPUT CONTRACT:
+            OUTPUT CONTRACT:
 
-Return VALID JSON ONLY.
+            Return VALID JSON ONLY.
 
-{{
-  "recommendations": [
-    "recommendation 1",
-    "recommendation 2",
-    "recommendation 3",
-    "recommendation 4",
-    "recommendation 5"
-  ]
-}}
+            {{
+              "recommendations": [
+                "recommendation 1",
+                "recommendation 2",
+                "recommendation 3",
+                "recommendation 4",
+                "recommendation 5"
+              ]
+            }}
 
-DO NOT RETURN ANYTHING EXCEPT JSON.
+            DO NOT RETURN ANYTHING EXCEPT JSON.
 """
 
 def prompt_retry_rec(current_ref_code: str ,original_code: str, complexity_score: float , maintainability_score: float, user_feedback: str):
    return f"""
-You are a senior Python software engineer.
- 
-Generate exactly 5 refactoring recommendations.
- 
-CRITICAL PRIORITY:
- 
-USER FEEDBACK OVERRIDES EVERYTHING ELSE.
- 
-USER FEEDBACK:
- 
-{user_feedback}
- 
-ORIGINAL SOURCE CODE:
- 
-{original_code}
- 
-CURRENT REFACTORED CODE:
- 
-{current_ref_code}
- 
-CURRENT SCORES:
- 
-Complexity: {complexity_score}
-Maintainability: {maintainability_score}
- 
-RULES:
- 
-1. Recommendations MUST satisfy user feedback.
-2. Recommendations MUST preserve behaviour from the original source.
-3. Recommendations MUST NOT remove functionality.
-4. Recommendations MUST NOT remove classes from the original source.
-5. Recommendations MUST NOT remove public methods from the original source.
-6. If functionality was removed, recommendations must restore it.
-7. Generate exactly 5 concrete recommendations.
- 
-OUTPUT CONTRACT:
- 
-Return VALID JSON ONLY.
- 
-{{
-"recommendations": [
-"recommendation 1",
-"recommendation 2",
-"recommendation 3",
-"recommendation 4",
-"recommendation 5"
-]
-}}
- 
-DO NOT RETURN ANYTHING EXCEPT JSON.
+            You are a senior Python software engineer.
+             
+            Generate exactly 5 refactoring recommendations.
+             
+            CRITICAL PRIORITY:
+             
+            USER FEEDBACK OVERRIDES EVERYTHING ELSE.
+             
+            USER FEEDBACK:
+             
+            {user_feedback}
+             
+            ORIGINAL SOURCE CODE:
+             
+            {original_code}
+             
+            CURRENT REFACTORED CODE:
+             
+            {current_ref_code}
+             
+            CURRENT SCORES:
+             
+            Complexity: {complexity_score}
+            Maintainability: {maintainability_score}
+             
+            RULES:
+             
+            1. Recommendations MUST satisfy user feedback.
+            2. Recommendations MUST preserve behaviour from the original source.
+            3. Recommendations MUST NOT remove functionality.
+            4. Recommendations MUST NOT remove classes from the original source.
+            5. Recommendations MUST NOT remove public methods from the original source.
+            6. If functionality was removed, recommendations must restore it.
+            7. Generate exactly 5 concrete recommendations.
+             
+            OUTPUT CONTRACT:
+             
+            Return VALID JSON ONLY.
+             
+            {{
+            "recommendations": [
+            "recommendation 1",
+            "recommendation 2",
+            "recommendation 3",
+            "recommendation 4",
+            "recommendation 5"
+            ]
+            }}
+             
+            DO NOT RETURN ANYTHING EXCEPT JSON.
 """
     
 
 def prompt_retry_ref(current_ref_code:str,og_code: str, recs: str, user_feedback:str):
     return f"""
-You are a senior Python software engineer.
+            You are a senior Python software engineer.
 
-TASK:
-Modify the current refactored code.
+            TASK:
+            Modify the current refactored code.
+            
+            MANDATORY RULES:
 
-USER FEEDBACK:
+            1. User feedback takes highest priority.
+            2. Implement ALL recommendations.
+            3. Preserve original behaviour.
+            4. Preserve all classes from the original source.
+            5. Preserve all public methods from the original source.
+            6. Restore any classes removed from the original source.
+            7. Restore any methods removed from the original source.
+            8. Reduce duplication.
+            9. Reduce nesting.
+            10. Improve maintainability.
+            11. Improve readability.
+            12. Reduce complexity where possible.
 
-{user_feedback}
+            VERIFICATION CHECKLIST:
 
-RECOMMENDATIONS TO IMPLEMENT:
+            Before returning code verify:
 
-{recs}
+            - Every original class exists.
+            - Every original public method exists.
+            - User feedback has been implemented.
+            - All recommendations have been implemented.
+            - Behaviour remains equivalent.
 
-ORIGINAL SOURCE CODE:
+            FUNCTIONALITY PRESERVATION RULE
 
-{og_code}
+            The refactored code must run successfully.
 
-CURRENT REFACTORED CODE:
+            A refactor that introduces syntax errors, import errors,
+            attribute errors, name errors, or behavioural regressions
+            is considered INVALID even if it improves maintainability.
 
-{current_ref_code}
+            USER FEEDBACK:
 
-MANDATORY RULES:
+            {user_feedback}
 
-1. User feedback takes highest priority.
-2. Implement ALL recommendations.
-3. Preserve original behaviour.
-4. Preserve all classes from the original source.
-5. Preserve all public methods from the original source.
-6. Restore any classes removed from the original source.
-7. Restore any methods removed from the original source.
-8. Reduce duplication.
-9. Reduce nesting.
-10. Improve maintainability.
-11. Improve readability.
-12. Reduce complexity where possible.
+            RECOMMENDATIONS TO IMPLEMENT:
 
-VERIFICATION CHECKLIST:
+            {recs}
 
-Before returning code verify:
+            ORIGINAL SOURCE CODE:
 
-- Every original class exists.
-- Every original public method exists.
-- User feedback has been implemented.
-- All recommendations have been implemented.
-- Behaviour remains equivalent.
+            {og_code}
 
-FUNCTIONALITY PRESERVATION RULE
+            CURRENT REFACTORED CODE:
 
-The refactored code must run successfully.
+            {current_ref_code}
 
-A refactor that introduces syntax errors, import errors,
-attribute errors, name errors, or behavioural regressions
-is considered INVALID even if it improves maintainability.
+            OUTPUT CONTRACT (HIGHEST PRIORITY)
 
-OUTPUT CONTRACT (HIGHEST PRIORITY)
+            Return VALID JSON ONLY.
 
-Return VALID JSON ONLY.
+            {{
+              "refactored_code": "<python source code>"
+            }}
 
-{{
-  "refactored_code": "<python source code>"
-}}
 
-Forbidden:
-- markdown
-- code fences
-- explanations
-- notes
-- apologies
-- examples
-- html
-- xml
-- yaml
-- surrounding text
+            The FIRST character of your response must be {{
+            The LAST character of your response must be }}
 
-The FIRST character of your response must be {{
-The LAST character of your response must be }}
-
-If you output anything outside the JSON object, your response is invalid.
+            If you output anything outside the JSON object, your response is invalid.
 """
 
     
@@ -384,7 +363,7 @@ async def get_first_refactor(refactor_deets: InitialRefactor,db:db_dependency,us
     response1 = requests.post(
         "http://localhost:11434/api/generate",
         json = {
-            "model": "llama3",
+            "model": "qwen2.5-coder:7b",
             "prompt":prompt_rec,
             "stream":False,
             "format":"json",
@@ -396,14 +375,15 @@ async def get_first_refactor(refactor_deets: InitialRefactor,db:db_dependency,us
         response1 = requests.post(
         "http://localhost:11434/api/generate",
         json = {
-            "model": "llama3",
+            "model": "qwen2.5-coder:7b",
             "prompt":prompt_rec,
             "stream":False,
             "format":"json",
             }
         )
         data1 = response1.json()
-        
+     
+    print(data1)
     result1 = json.loads(data1["response"])
     
     recs = str(result1["recommendations"])
@@ -412,7 +392,7 @@ async def get_first_refactor(refactor_deets: InitialRefactor,db:db_dependency,us
     response2 = requests.post(
         "http://localhost:11434/api/generate",
         json = {
-            "model": "llama3",
+            "model": "qwen2.5-coder:7b",
             "prompt":prompt_ref,
             "stream":False,
             "format":"json"
@@ -426,7 +406,7 @@ async def get_first_refactor(refactor_deets: InitialRefactor,db:db_dependency,us
         response2 = requests.post(
         "http://localhost:11434/api/generate",
         json = {
-            "model": "llama3",
+            "model": "qwen2.5-coder:7b",
             "prompt":prompt_ref,
             "stream":False,
             "format":"json",
@@ -484,7 +464,7 @@ async def get_retry_refactor(refactor_deets: RetryRefactor,db:db_dependency,user
     response1 = requests.post(
         "http://localhost:11434/api/generate",
         json = {
-            "model": "llama3",
+            "model": "qwen2.5-coder:7b",
             "prompt":prompt_rec,
             "stream":False,
             "format":"json",
@@ -496,7 +476,7 @@ async def get_retry_refactor(refactor_deets: RetryRefactor,db:db_dependency,user
         response1 = requests.post(
         "http://localhost:11434/api/generate",
         json = {
-            "model": "llama3",
+            "model": "qwen2.5-coder:7b",
             "prompt":prompt_rec,
             "stream":False,
             "format":"json",
@@ -513,7 +493,7 @@ async def get_retry_refactor(refactor_deets: RetryRefactor,db:db_dependency,user
     response2 = requests.post(
         "http://localhost:11434/api/generate",
         json = {
-            "model": "llama3",
+            "model": "qwen2.5-coder:7b",
             "prompt":prompt_ref,
             "stream":False,
             "format": "json"
@@ -527,7 +507,7 @@ async def get_retry_refactor(refactor_deets: RetryRefactor,db:db_dependency,user
         response2 = requests.post(
         "http://localhost:11434/api/generate",
         json = {
-            "model": "llama3",
+            "model": "qwen2.5-coder:7b",
             "prompt":prompt_ref,
             "stream":False,
             "format":"json",

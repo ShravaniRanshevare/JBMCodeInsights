@@ -94,6 +94,11 @@ async def update_password(user_req: user_pass_req, db: db_dependency, user: user
     db.commit()
     
 
+    
+    
+    
+    
+
 
 
     
