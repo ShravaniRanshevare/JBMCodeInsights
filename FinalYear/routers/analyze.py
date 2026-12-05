@@ -351,7 +351,21 @@ async def get_graph(db:db_dependency, user: user_dependency):
         {"analysis_number": analysis.id, "complexity": analysis.complexity_score, "maintainability": analysis.maintainability_score}
         for analysis in analyses]
     
+@router.get("/best_scores", status_code = status.HTTP_200_OK)
+async def get_best_scores(db:db_dependency, user: user_dependency):
+    if not user:
+        raise HTTPException(status_code=401,detail="Need to authenticate before you can proceed")
     
+    best_complex = float("inf")
+    best_maintain = 0
+    projects = (db.query(Project).filter(Project.user_id==user["id"]).all())
+    project_ids = [ p.id for p in projects]
+    analyses = db.query(Analysis).filter(Analysis.proj_id.in_(project_ids))
+    for a in analyses:
+        best_complex = min(best_complex,analyses.complexity_score)
+        best_maintain = max (best_complex,analyses.maintainability_score)
+    
+    return { "best_c_score": best_complex, "best_m_score": best_maintain}
     
     
     
