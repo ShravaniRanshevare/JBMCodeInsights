@@ -362,8 +362,8 @@ async def get_best_scores(db:db_dependency, user: user_dependency):
     project_ids = [ p.id for p in projects]
     analyses = db.query(Analysis).filter(Analysis.proj_id.in_(project_ids))
     for a in analyses:
-        best_complex = min(best_complex,analyses.complexity_score)
-        best_maintain = max (best_complex,analyses.maintainability_score)
+        best_complex = min(best_complex,a.complexity_score)
+        best_maintain = max (best_complex,a.maintainability_score)
     
     return { "best_c_score": best_complex, "best_m_score": best_maintain}
     

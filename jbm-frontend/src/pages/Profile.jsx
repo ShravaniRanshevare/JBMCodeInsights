@@ -11,7 +11,7 @@ const colours = {
 };
 
 function Profile(){
-	const [letter,setLetter] = useState("");
+	var letter = "";
 	const [username,setUsername] = useState("");
 	const [useremail, setUseremail] = useState("");
 	const [best_c, setBest_c] = useState(0.0);
@@ -35,8 +35,8 @@ function Profile(){
 			}
 		);
 		setUsername(res.data.username);
-		setUseremail(res.data.email)
-		setLetter(username[0]);
+		setUseremail(res.data.email);
+		letter = username?username.charAt(0).toUpperCase():"";
 	} catch(err){
 		console.log(err);
 	}
@@ -148,42 +148,43 @@ return(
 		<div className="flex justify-center items-start gap-50 mt-32">
 
 			<div className="flex flex-col gap-20 align-center items-center">
-				<div className= "w-75 h-50 border-4 border-dashed border-[#6E3000]">
 				<div className="flex flex-col gap-15 align-center items-center">	
 				<div>
-					<h2 className="text-center text-lg  text-black" style={{ opacity: 0.8}}>
+					<h2 className="text-center text-lg  text-black" style={{ fontFamily: "Georgia,serif",opacity: 0.8}}>
 						Username
 					</h2>
-					<p className= " text-center text-lg font-bold text-black"> {username} </p>
+					<p className= " text-center text-lg font-bold text-black" 
+						style={{ fontFamily: "Georgia,serif",opacity: 0.8}}> 
+						{username} </p>
 				</div>
 
 				<div>
-					<h3 className="text-center text-lg text-black" style={{ opacity: 0.8}}>
+					<h3 className="text-center text-lg text-black" style={{ fontFamily: "Georgia,serif",opacity: 0.8}}>
 						User Email
 					</h3>
-					<p className= "text-center text-lg font-bold text-black"> {useremail} </p>
+					<p className= "text-center text-lg font-bold text-black"
+					style={{ fontFamily: "Georgia,serif",opacity: 0.8}}> {useremail} </p>
 				</div>
-			</div>
 			</div>
 
 				<div className="flex flex-col gap-8">
 
 				  <div className="rounded-lg bg-[#FFDC73] shadow-lg w-[260px] p-6">
-				    <h4 className="text-center font-bold text-black">
+				    <h4 className="text-center font-bold text-black" style={{ fontFamily: "Georgia,serif",opacity: 0.8}}>
 				      Best Complexity Score 🏆
 				    </h4>
 
-				    <p className="text-center font-bold text-black text-lg">
+				    <p className="text-center font-bold text-black text-lg" style={{ fontFamily: "Georgia,serif",opacity: 0.8}}>
 				      {best_c}
 				    </p>
 				  </div>
 
 				  <div className="rounded-lg bg-[#FFDC73] shadow-lg w-[260px] p-6">
-				    <h4 className="text-center font-bold text-black">
+				    <h4 className="text-center font-bold text-black" style={{ fontFamily: "Georgia,serif",opacity: 0.8}}>
 				      Best Maintainability Score 🏆
 				    </h4>
 
-				    <p className="text-center font-bold text-black text-lg">
+				    <p className="text-center font-bold text-black text-lg" style={{ fontFamily: "Georgia,serif",opacity: 0.8}}>
 				      {best_m}
 				    </p>
 				  </div>
@@ -198,19 +199,19 @@ return(
 					style= {{ backgroundColor: colours.heading, 
 					 	border: "4px solid black"}}>
 					 <p className="text-8xl font-bold mb-6" style= {{color: colours.pageBg,fontFamily: "Georgia,serif"}}>
-								{letter} 
+								{letter}
 					</p>
 				</div>
 
-				<button type="button" onClick= { setEdit(true)} className="rounded-xl 
+				<button type="button" onClick= {()=>setEdit(true)} className="rounded-xl 
 				border-[#6E3000] w-20 border-2 px-8 py-3 text-black hover:text-white cursor: pointer" style={{
-				backgroundColor: "#FFF8D6"}}> 
+				backgroundColor: "#FFF8D6", fontFamily: "Georgia,serif"}}> 
 				Edit Profile
 				</button>
 
 				<button type="button" onClick= {handleDelete} className="rounded-xl 
 				border-[#6E3000] w-25 border-2 px-8 py-3 text-black hover:text-white cursor: pointer" style={{
-				backgroundColor: "#FFF8D6"}}> 
+				backgroundColor: "#FFF8D6" , fontFamily: "Georgia,serif"}}> 
 				Delete Account
 				</button>
 			</div>
@@ -220,62 +221,65 @@ return(
 { edit && (
 
 	<div className= "fixed inset-0 bg-black/40 flex justify-center items-center z-50">
-		<div className="bg-[#FFF8D6] rounded-3xl shadow-xl w-[600px] h-[400px] p-8 
+		<div className="relative bg-[#FFF8D6] rounded-3xl shadow-xl w-[600px] h-[700px] p-8 
 						flex flex-col gap-5">
-						<button className="bg-[#FFF8D6] absolute top-6 right-6 text-gray cursor: pointer" style={{opacity:0.7}}
+						<button className="bg-[#FFF8D6] absolute top-6 right-6 text-gray cursor:pointer" 
+							style={{opacity:0.7}}
 							onClick= { ()=> setEdit(false)}> X </button >
-						<h3 className="text-center text-lg font-bold mb-10" 
-							style={{ color: colours.pageBg, opacity:0.8}}> 
+						<h3 className="text-center text-xl font-bold mb-10" 
+							style={{ fontFamily: "Georgia,serif",color: colours.pageBg, opacity:0.6}}> 
 							Edit Profile </h3>
-						<div className="flex flex-col gap-6">
-						<label className="text-center text-xl font-semibold" 
-							style={{ color: colours.pageBg, opacity:0.8}}>
+						<div className="flex flex-col gap-6 justify-center items-center">
+						<label className=" font-semibold" 
+							style={{ fontFamily: "Georgia,serif",color: colours.pageBg, opacity:0.6}}>
 							Update Username ?
 						</label>
 						<input type="text" placeholder={username} value={changeName} 
 							onChange={(e)=>setChangeName(e.target.value)} 
-							className="rounded-lg bg-[#FFCB30] p-2 w-60 h-40 text-white"
-							style={{opacity:0.8}}/>
-						<div className="flex justify-end">
-							<button type="button" onClick={handleUpdateName} className="rounded-full text-white
-								bg-[#FFCB30] px-6 py-2 border-2 border-black"> edit username </button>
+							className="text-center rounded-lg bg-[#FFCB30] p-2 w-100 h-12 text-white"
+							style={{ fontFamily: "Georgia,serif", opacity:0.7}}/>
 						</div>
+						<div className="flex justify-end">
+							<button type="button" onClick={handleUpdateName} className="rounded-xl text-[#6E3000]
+								bg-[#FFCB30] px-6 py-2 w-22" 
+								style={{ fontFamily: "Georgia,serif", opacity: 0.6}}> Update Username </button>
 						</div>
 
-						<div className="flex flex-col gap-6">
-							<label className="text-center text-xl text-semibold"
-								style={{color:colours.pageBg, opacity:0.8}}>
+						<div className="flex flex-col gap-6 justify-center items-center">
+							<label className="text-center font-semibold"
+								style={{fontFamily: "Georgia,serif",color:colours.pageBg, opacity:0.6}}>
 								Update Email ?
 							</label>
 							<input type="text" placeholder={useremail} value={changeEmail}
 								onChange={(e)=> setChangeEmail(e.target.value)} 
-								className="rounded-lg bg-[#FFCB30] p-2 w-60 h-40 text-white"
-								style={{opacity:0.8}}/>
+								className="text-center rounded-lg bg-[#FFCB30] p-2 w-100 h-12 text-white"
+								style={{fontFamily: "Georgia,serif",opacity:0.7}}/>
+							</div>
 							<div className="flex justify-end">
-								<button type="button" onClick={handleUpdateEmail} className="rounded-full text-white
-								bg-[#FFCB30] px-6 py-2 border-2 border-black"> edit email </button>
-
-						</div>
+								<button type="button" onClick={handleUpdateEmail} className="rounded-xl text-[#6E3000]
+								bg-[#FFCB30] px-6 py-2 w-22"
+								style={{ fontFamily: "Georgia,serif",opacity: 0.6}} > Update Email </button>
 					</div>
 
-						<div className="flex flex-col gap-6">
-							<label className="text-center text-xl text-semibold"
-								style={{color:colours.pageBg, opacity:0.8}}>
+						<div className="flex flex-col gap-6 justify-center items-center">
+							<label className="text-center font-semibold"
+								style={{fontFamily: "Georgia,serif",color:colours.pageBg, opacity:0.6}}>
 								Update Password ?
 							</label>
-							<input type="password" placeholder={Enter Old Password} value={oldPass}
+							<input type="password" placeholder="Enter Old Password" value={oldPass}
 								onChange={(e)=> setOldPass(e.target.value)} 
-								className="rounded-lg bg-[#FFCB30] p-2 w-60 h-40 text-white"
-								style={{opacity:0.8}}/>
-							<input type="password" placeholder={Enter New Password} value={newPass}
+								className="text-center rounded-lg bg-[#FFCB30] p-2 w-100 h-12 text-white"
+								style={{fontFamily: "Georgia,serif",opacity:0.7}}/>
+							<input type="password" placeholder="Enter New Password" value={newPass}
 								onChange={(e)=> setNewPass(e.target.value)} 
-								className="rounded-lg bg-[#FFCB30] p-2 w-60 h-40 text-white"
-								style={{opacity:0.8}}/>
-							<div className="flex justify-end">
-								<button type="button" onClick={handleUpdatePassword} className="rounded-full
-									text-white bg-[#FFCB30] px-6 py-2 b-2 border-black"> update password </button>
+								className="text-center rounded-lg bg-[#FFCB30] p-2 w-100 h-12 text-white"
+								style={{fontFamily: "Georgia,serif",opacity:0.7}}/>
 							</div>
-						</div>
+							<div className="flex justify-end">
+								<button type="button" onClick={handleUpdatePassword} className="text-center rounded-xl
+									text-[#6E3000] bg-[#FFCB30] px-6 py-2 w-22"
+									style={{ fontFamily: "Georgia,serif", opacity: 0.6}} > Update Password </button>
+							</div>
 					</div>
 				</div>
 
