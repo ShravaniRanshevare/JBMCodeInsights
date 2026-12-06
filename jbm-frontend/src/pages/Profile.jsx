@@ -11,12 +11,13 @@ const colours = {
 };
 
 function Profile(){
-	var letter = "";
 	const [username,setUsername] = useState("");
+	const letter = username.length>0? username.charAt(0).toUpperCase(): "";
 	const [useremail, setUseremail] = useState("");
 	const [best_c, setBest_c] = useState(0.0);
 	const [best_m, setBest_m] = useState(0.0);
 	const [edit,setEdit] = useState(false);
+	const [deleteAcc,setDeleteAcc] = useState(false);
 	const [changeName, setChangeName] = useState("");
 	const [changeEmail, setChangeEmail] = useState("");
 	const [oldPass, setOldPass] = useState("");
@@ -36,7 +37,6 @@ function Profile(){
 		);
 		setUsername(res.data.username);
 		setUseremail(res.data.email);
-		letter = username?username.charAt(0).toUpperCase():"";
 	} catch(err){
 		console.log(err);
 	}
@@ -66,6 +66,7 @@ function Profile(){
 					headers: { Authorization: `Bearer ${token}`},
 				}
 			);
+			setDelete(false);
 			localStorage.removeItem("token");
 		}catch(err){
 			alert(err);
@@ -209,7 +210,7 @@ return(
 				Edit Profile
 				</button>
 
-				<button type="button" onClick= {handleDelete} className="rounded-xl 
+				<button type="button" onClick= {()=> setDeleteAcc(true)} className="rounded-xl 
 				border-[#6E3000] w-25 border-2 px-8 py-3 text-black hover:text-white cursor: pointer" style={{
 				backgroundColor: "#FFF8D6" , fontFamily: "Georgia,serif"}}> 
 				Delete Account
@@ -285,6 +286,34 @@ return(
 
 
 )}
+ { deleteAcc && (
+ 	<div className= "fixed inset-0 bg-black/40 flex justify-center items-center z-50">
+		<div className="relative bg-[#FFF8D6] rounded-3xl shadow-xl w-[600px] h-[80px] p-8 
+						flex flex-col gap-5">
+
+		<button className="bg-[#FFF8D6] absolute top-6 right-6 text-gray cursor:pointer" 
+							style={{opacity:0.7}}
+							onClick= { ()=> setDeleteAcc(false)}> X </button >
+		<p className= "text-xl font-semibold text-center" 
+			style={{fontFamily: "Georgia,serif",color: colours.pageBg, opacity:0.6}}>
+			Are You Sure?
+		</p>
+
+		<div className="flex justify-center items-start gap-10">
+			<button type="button" onClick={handleDelete} className="text-center rounded-xl bg-red" 
+				style={{ color: colours.pageBg, opacity: 0.6}}>
+				Yes, I'm sure!
+			</button>
+
+			<button type="button" onClick={()=> setDeleteAcc(false)} 
+				className="text-center rounded-xl text-white bg-red"
+			style={{ color: colours.pageBg, opacity:0.6}}>
+				Go Back Please!
+			</button>
+		</div>
+	</div>
+</div>
+	)}
 
 </div>
 );
