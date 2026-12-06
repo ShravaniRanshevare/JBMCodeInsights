@@ -73,7 +73,7 @@ function PrevProj(){
 				}
 			);
 			setEditProj(false);
-			setEproj(null):
+			setEproj(null);
 		} catch(err){
 			alert(err);
 			console.log(err);
@@ -152,18 +152,21 @@ return (
 
 					}
 					<div className="flex flex-col justify-center items-center gap-3">
-						<button className="rounded-full w-25 h-12 text-white px-6 py-4 font-semibold bg-[#FF913D]"
+						<button className="rounded-full w-25 h-12 text-white px-6 py-4 font-semibold bg-[#FF913D]
+							cursor-pointer"
 							style = {{ fontFamily: "Georgia,serif"}}>
 							Revisit Project 
 						</button>
-						<button className="rounded-full w-25 h-12 text-white px-6 py-4 font-semibold"
+						<button className="rounded-full w-25 h-12 text-white px-6 py-4 font-semibold
+							cursor-pointer"
 							style={{ fontFamily: "Georgia,serif",backgroundColor: "#6E3000",opacity:0.8}} 
-							onClick={()=> setEditProj(true);setEproj(project)}>
+							onClick={()=> {setEditProj(true);setEproj(project)}}>
 							Edit Project 
 						</button>
-						<button className="rounded-full w-25 h-12 text-white px-6 py-4 font-semibold"
+						<button className="rounded-full w-25 h-12 text-white px-6 py-4 font-semibold
+							cursor-pointer"
 							style={{ fontFamily: "Georgia,serif",backgroundColor: "#FF0000"}} 
-							onClick={()=> setDeleteProj(true);setDproj(project)}>
+							onClick={()=> {setDeleteProj(true);setDproj(project)}}>
 							Delete Project 
 						</button>
 					</div>
@@ -175,19 +178,24 @@ return (
 		{
 			editProj &&(
 				<div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50">
-					<div className= "w-60 h-50 rounded-xl flex flex-col items-center gap-5" 
+					<div className= "relative w-90 h-65 rounded-xl flex flex-col items-center gap-5"  //add relative for X to work
 						style={{fontFamily: "Georgia,serif",backgroundColor: colours.pageBg}}>
-						<h4 className="text-center font-bold text-xl" 
-							style={{fontFamily: "Georgia,serif",color: colours.heading}}>
-							Change Project Name :
-						</h4>
-						<input type="text" placeholder={project.name} value= {newName}
-							onChange={()=> setNewName(e.target.value)} className="bg-[#FFDC73] w-25 h-18
-							rounded-xl px-6 py-4 text-black" style={{fontFamily: "Georgia,serif"}}/>
-						<button type="button" className="rounded-full w-25 h-12 text-white px-6 py-4 font-semibold"
+						<button className="absolute top-0 right-2 text-gray cursor-pointer" 
+								style={{opacity:0.7}}
+								onClick= { ()=> setEditProj(false)}> X </button >
+
+							<h4 className="mt-10 text-center font-bold text-xl" 
+								style={{fontFamily: "Georgia,serif",color: colours.heading}}>
+								Change Project Name :
+							</h4>
+						<input type="text" placeholder={eproj.name} value= {newName}
+							onChange={()=> setNewName(e.target.value)} className="bg-[#FFDC73] w-50 h-18
+							rounded-xl px-6 py-4 text-center text-black" style={{fontFamily: "Georgia,serif"}}/>
+						<button type="button" className="rounded-full w-40 h-15 text-white px-6 py-4 font-semibold
+							cursor-pointer"
 							style={{ fontFamily: "Georgia,serif",backgroundColor: "#6E3000"}} 
 							onClick= {handleEditProj} >
-							Edit Project Name ->
+							Edit Project Name
 						</button>
 					</div>
 				</div>
@@ -196,7 +204,7 @@ return (
 		{
 			deleteProj &&(
 				<div className="fixed inset-0 bg-black/40 flex justify-center items-center z-50">
-					<div className= "w-60 h-50 rounded-xl flex flex-col items-center gap-5" 
+					<div className= "w-85 h-65 rounded-xl flex flex-col items-center gap-5" 
 						style={{fontFamily: "Georgia,serif",backgroundColor: colours.pageBg}}>
 						<h4 className="text-center font-bold text-xl" 
 							style={{fontFamily: "Georgia,serif",color: colours.heading}}>
@@ -204,11 +212,12 @@ return (
 						</h4>
 						<button type="button" 
 							onClick={()=> setDeleteProj(false)} 
-							className="rounded-full w-25 h-12 text-white px-6 py-4 font-semibold"
+							className="rounded-full w-40 h-15 text-white px-6 py-4 font-semibold cursor-pointer"
 							style={{ fontFamily: "Georgia,serif",backgroundColor: "#6E3000"}} >
 							Go Back
 						</button>
-						<button type="button" className="rounded-full w-25 h-12 text-white px-6 py-4 font-semibold"
+						<button type="button" className="rounded-full w-40 h-15 text-white px-6 py-4 font-semibold
+							cursor-pointer"
 							style={{ fontFamily: "Georgia,serif",backgroundColor: "#FF0000"}} 
 							onClick= {handleDeleteProj} >
 							Delete Project

@@ -205,14 +205,14 @@ return(
 				</div>
 
 				<button type="button" onClick= {()=>setEdit(true)} className="rounded-xl 
-				border-[#6E3000] w-20 border-2 px-8 py-3 text-black hover:text-white cursor: pointer" style={{
+				border-[#6E3000] w-20 border-2 px-8 py-3 text-black hover:text-white cursor-pointer" style={{
 				backgroundColor: "#FFF8D6", fontFamily: "Georgia,serif"}}> 
 				Edit Profile
 				</button>
 
 				<button type="button" onClick= {()=> setDeleteAcc(true)} className="rounded-xl 
-				border-[#6E3000] w-25 border-2 px-8 py-3 text-black hover:text-white cursor: pointer" style={{
-				backgroundColor: "#FFF8D6" , fontFamily: "Georgia,serif"}}> 
+				border-[#6E3000] w-25 border-2 px-8 py-3 text-white hover:text-white cursor-pointer" style={{
+				backgroundColor: "#FF0000" , fontFamily: "Georgia,serif"}}> 
 				Delete Account
 				</button>
 			</div>
@@ -224,7 +224,7 @@ return(
 	<div className= "fixed inset-0 bg-black/40 flex justify-center items-center z-50">
 		<div className="relative bg-[#FFF8D6] rounded-3xl shadow-xl w-[600px] h-[700px] p-8 
 						flex flex-col gap-5">
-						<button className="bg-[#FFF8D6] absolute top-6 right-6 text-gray cursor:pointer" 
+						<button className="bg-[#FFF8D6] absolute top-6 right-6 text-gray cursor-pointer" 
 							style={{opacity:0.7}}
 							onClick= { ()=> setEdit(false)}> X </button >
 						<h3 className="text-center text-xl font-bold mb-10" 
@@ -301,7 +301,7 @@ return(
 
 		<div className="flex justify-center items-start gap-10">
 			<button type="button" onClick={handleDelete} className="text-center rounded-xl bg-red" 
-				style={{ color: colours.pageBg, opacity: 0.6}}>
+				style={{ color: colours.pageBg, backgroundColor: "#FF0000", opacity: 0.6}}>
 				Yes, I'm sure!
 			</button>
 
