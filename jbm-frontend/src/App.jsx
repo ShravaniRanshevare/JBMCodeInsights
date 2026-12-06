@@ -6,6 +6,7 @@ import Landing from "./pages/landing.jsx";
 import Login from "./pages/Login.jsx";
 import SignIn from "./pages/SignIn.jsx";
 import Profile from "./pages/Profile.jsx";
+import PrevProj from "./pages/prevProj.jsx";
 import { Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -33,7 +34,7 @@ function App() {
           <Route path="/signin" element={<SignIn />} />
 
 
-          <Route path="/Home" element={
+          <Route path="/home" element={
             <ProtectedRoute>
               <DashboardLayout>
                 <Home />
@@ -41,10 +42,19 @@ function App() {
             </ProtectedRoute>
           } 
         />
-        <Route path="/profile" element= {
+        <Route path="/profile" element={
           <ProtectedRoute>
             <DashboardLayout>
               <Profile />
+            </DashboardLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route path="/prevprojs" element={
+          <ProtectedRoute>
+            <DashboardLayout>
+              <PrevProj />
             </DashboardLayout>
           </ProtectedRoute>
         }

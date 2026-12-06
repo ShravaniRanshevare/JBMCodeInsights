@@ -17,7 +17,7 @@ app.include_router(fileref.router)
 
 #to allow CORS , requests from frontend temporarily
 app.add_middleware(
-    CORSMiddleware, allow_origins=["http://localhost:5174",],
+    CORSMiddleware, allow_origins=["http://localhost:5175",],
     allow_credentials=True, allow_methods=["*"], allow_headers=["*"],)
 
 @app.get("/health",status_code = status.HTTP_200_OK)

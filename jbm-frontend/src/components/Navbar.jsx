@@ -38,7 +38,7 @@ function Navbar() {
 			<nav>
 					<ul className= "flex flex-col gap-15">
 					<li>
-						<NavLink to = "/projects" 
+						<NavLink to = "/prevprojs" 
 							className = {({ isActive }) => isActive ? "nav-link active": "nav-link"}>
 							Previous Projects
 						</NavLink>
