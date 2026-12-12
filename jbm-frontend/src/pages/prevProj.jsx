@@ -1,5 +1,5 @@
 import { Navigate, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../services/api";
 import {useState, useEffect} from "react";
 
 
@@ -25,11 +25,8 @@ function PrevProj(){
 
 		try{
 
-			const res = await axios.get(
-				"http://127.0.0.1:8000/project/all",
-				{
-					headers: { Authorization: `Bearer ${token}`},
-				}
+			const res = await api.get(
+				"/project/all"
 			);
 
 			setProjects(res.data);
@@ -48,11 +45,8 @@ function PrevProj(){
 		setExpandedProject(project_id);
 		try{
 
-			const res = await axios.get(
-				`http://127.0.0.1:8000/file/${project_id}/all_files`,
-				{
-					headers: { Authorization: `Bearer ${token}`},
-				}
+			const res = await api.get(
+				`/file/${project_id}/all_files`
 			);
 
 			setProjFiles(res.data);
@@ -66,11 +60,8 @@ function PrevProj(){
 	const handleEditProj = async()=>{
 		try{
 
-			const res = await axios.get(
-				`http://127.0.0.1:8000/project/update/${eproj.id}/${newName}`,
-				{
-					headers: { Authorization: `Bearer ${token}`},
-				}
+			const res = await api.get(
+				`/project/update/${eproj.id}/${newName}`
 			);
 			setEditProj(false);
 			setEproj(null);
@@ -84,11 +75,8 @@ function PrevProj(){
 	const handleDeleteProj = async()=>{
 		try{
 
-			const res = await axios.get(
-				`http://127.0.0.1:8000/project/${dproj.id}/delete`,
-				{
-					headers: { Authorization: `Bearer ${token}`},
-				}
+			const res = await api.get(
+				`/project/${dproj.id}/delete`
 			);
 			setDeleteProj(false);
 			setDproj(null);

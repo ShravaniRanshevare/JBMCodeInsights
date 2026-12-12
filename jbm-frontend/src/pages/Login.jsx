@@ -1,6 +1,6 @@
 import { NavLink , Navigate, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../services/api";
 import "../css/login.css";
 
 const colours = {
@@ -20,8 +20,8 @@ const handleLogin= async() =>{
 		const formData = new URLSearchParams();
 		formData.append("username",username);
 		formData.append("password",password);
-		const res = await axios.post(
-		"http://127.0.0.1:8000/auth/login",
+		const res = await api.post(
+		"/auth/login",
 		formData,
 		{
 			headers: {"Content-Type":  "application/x-www-form-urlencoded"}

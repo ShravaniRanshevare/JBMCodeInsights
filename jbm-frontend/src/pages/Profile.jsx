@@ -1,6 +1,6 @@
 import { NavLink , Navigate, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../services/api";
 import "../css/login.css"
 
 
@@ -29,11 +29,8 @@ function Profile(){
 
 	const getProfile = async () =>{
 		try{
-		const res = await axios.get(
-			"http://127.0.0.1:8000/user/profile",
-			{
-				headers: { Authorization: `Bearer ${token}`},
-			}
+		const res = await api.get(
+			"/user/profile"
 		);
 		setUsername(res.data.username);
 		setUseremail(res.data.email);
@@ -44,11 +41,8 @@ function Profile(){
 
 	const getBestScores = async()=>{
 		try{
-			const res = await axios.get(
-				"http://127.0.0.1:8000/analyse/best_scores",
-				{
-					headers: { Authorization: `Bearer ${token}`},
-				}
+			const res = await api.get(
+				"/analyse/best_scores"
 			);
 
 			setBest_c(res.data.best_c_score);
@@ -60,11 +54,8 @@ function Profile(){
 
 	const handleDelete = async() =>{
 		try{
-			const res = await axios.get(
-				"http://127.0.0.1:8000/user/delete_acc",
-				{
-					headers: { Authorization: `Bearer ${token}`},
-				}
+			const res = await api.get(
+				"/user/delete_acc"
 			);
 			setDelete(false);
 			localStorage.removeItem("token");
@@ -80,12 +71,9 @@ function Profile(){
 				username: changeName
 			};
 
-			const res = await axios.post(
-				"http://127.0.0.1:8000/user/username",
-				request_body,
-				{
-					headers: {Authorization: `Bearer ${token}`},
-				}
+			const res = await api.post(
+				"/user/username",
+				request_body
 			);
 		} catch(err){
 			alert(err);
@@ -99,12 +87,9 @@ function Profile(){
 			const request_body = {
 				user_email: changeEmail
 			};
-			const res = await axios.post(
-				"http://127.0.0.1:8000/user/useremail",
-				request_body,
-				{
-					headers: {Authorization: `Bearer ${token}`},
-				}
+			const res = await api.post(
+				"/user/useremail",
+				request_body
 			);
 		} catch(err){
 			alert(err);
@@ -118,12 +103,9 @@ function Profile(){
 				old_pass: oldPass,
 				new_pass: newPass
 			};
-			const res = await axios.post(
-				"http://127.0.0.1:8000/user/user_password",
-				request_body,
-				{
-					headers: {Authorization: `Bearer ${token}`},
-				}
+			const res = await api.post(
+				"/user/user_password",
+				request_body
 			);
 		} catch(err){
 			alert(err);

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { NavLink , Navigate,useNavigate } from "react-router-dom";
-import axios from "axios"
+import api from "../services/api";
 import "../css/login.css";
 
 const colours = {
@@ -23,8 +23,8 @@ const handleSignin= async() =>{
 		user_email:email,
 		password:password
 	};
-	const res_sign = await axios.post(
-	"http://127.0.0.1:8000/auth/create_account",
+	const res_sign = await api.post(
+	"/auth/create_account",
 	request_body,
 	{
 	headers: {

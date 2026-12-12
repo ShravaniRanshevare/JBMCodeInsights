@@ -1,7 +1,7 @@
 import { ResponsiveContainer, LineChart, Line, CartesianGrid,
 			XAxis, YAxis, Tooltip, Legend } from "recharts";
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../services/api";
 
 const colours = {
 	pageBg: "#FFF8D6",
@@ -19,11 +19,8 @@ function TrendGraph(){
 
 	const fetchOverview = async()=>{
 		try{
-				const res = await axios.get(
-					"http://127.0.0.1:8000/analyse/dashboard/overview",
-					{
-						headers: {Authorization: `Bearer ${token}`,},
-					}
+				const res = await api.get(
+					"/analyse/dashboard/overview"
 				);
 
 				setProjects(res.data.total_projects);
@@ -39,11 +36,8 @@ function TrendGraph(){
 
 	const fetchGraph = async() =>{
 		try{
-			const details = await axios.get(
-				"http://127.0.0.1:8000/analyse/dashboard/graph",
-				{
-					headers: {Authorization: `Bearer ${token}`,},
-				}
+			const details = await api.get(
+				"/analyse/dashboard/graph"
 			);
 
 			setData(details.data)
