@@ -1,9 +1,23 @@
 import {  Navigate,useNavigate  } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 function ProtectedRoute({ children }) {
   const token = localStorage.getItem("token");
 
   if (!token) {
+    return <Navigate to="/login" replace />;
+  }
+  try{
+    const decoded = jwtDecode(token);
+    if (
+      typeof decoded.exp !== "number" ||
+      decoded.exp*1000 <= Date.now()
+    ){
+      localStorage.removeItem("token");
+      return <Navigate to="/login" replace />;
+    }
+  } catch(err){
+    localStorage.removeItem("token");
     return <Navigate to="/login" replace />;
   }
 
