@@ -43,7 +43,7 @@ class InitialRefactor(BaseModel):
     
 class RetryRefactor(BaseModel):
     analysis_id:int #past deets
-    refactor_id: int| None = None
+    refactor_id: int
     user_feedback: str | None = None
 
 def get_file_content(file_path:str):
@@ -383,7 +383,7 @@ async def get_first_refactor(refactor_deets: InitialRefactor,db:db_dependency,us
         )
         data1 = response1.json()
      
-    print(data1)
+    
     result1 = json.loads(data1["response"])
     
     recs = str(result1["recommendations"])
@@ -563,4 +563,17 @@ async def analyze_refactored(proj_id:int,analysis_id:int,refactor_id:int, db:db_
             "maintainability_after": score_model["maintainability_score"]}
 
 
-#add a get refactored code? or smth    
+#add a get refactored code? or smth
+@router.get("/{analysis_id}/all_ref",status_code=status.HTTP_200_OK)
+async def get_ref_code(analysis_id: int, db:db_dependency, user: user_dependency):
+    if not user:
+        raise HTTPException(status_code = 401, detail= "User not authenticated")
+    analysis_model = db.get(Analysis).filter(Analysis.id==analysis_id).first()
+    if not analysis_model:
+        raise HTTPException(status_code=404, detail="Analysis ID is incorrect")
+    ref_model = db.query(Refactorisations).filter(analysis_id==analysis_id).first()
+    if not ref_model:
+        return {"message": "No refactorisations found"}
+    return {"refactored_code": ref_model.refactored_code, "complexity_after": ref_model.complexity_after,
+            "maintainability_after": ref_model.maintainability_after, "generated_at": generated_at}
+    
