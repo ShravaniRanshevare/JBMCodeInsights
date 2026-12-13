@@ -141,7 +141,9 @@ return (
 					}
 					<div className="flex flex-col justify-center items-center gap-3">
 						<button className="rounded-full w-25 h-12 text-white px-6 py-4 font-semibold bg-[#FF913D]
-							cursor-pointer"
+							cursor-pointer" onClick={()=> navigate(`/ProjPage/${project.id}/rework`
+							)
+						}
 							style = {{ fontFamily: "Georgia,serif"}}>
 							Revisit Project 
 						</button>

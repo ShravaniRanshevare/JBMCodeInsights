@@ -1,4 +1,4 @@
-import api from "../services.api";
+import api from "../services/api";
 import {useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import RefactoredCodeModal from "../components/RefactoredCodeModal";
@@ -13,54 +13,79 @@ function ProjPage(){
 	const navigate = useNavigate();
 	const { projectId } = useParams();
 
+	const [loading, setLoading ] = useState(true);
+	const [error, setError] = useState("");
+
 	const [proj, setProj] = useState(null);
 	const [files,setFiles] = useState([]);
+
 	const [deleteFile,setDeleteFile] = useState(0);
+
 	const [analysesByFile,setAnalysesByFile] = useState({});
 	const [selectedAnalysis, setSelectedAnalysis] = useState(null);
 	// a function that would return analysis per file and proj id
 
-	const getProj = async() =>{
-		try{
-			const res = await api.get(`/project/${projectId}`);
-			setProj(res.data);
-		}catch(err){
-			alert(err);
-			console.log(err);
-		}
-	}
+	useEffect ( () => {
+		let cancelled = false;
+		const loadProject = async() => {
+			try{
+				setLoading(true);
+				setError("");
 
-	const getFiles= async()=>{
-		try{
-			const res = await api.get(`/file/${projectId}/all_files`);
-			setFiles(res.data);
-		}catch(err){
-			alert(err);
-			console.log(err);
-		}
-	};
+				const [projRes, fileRes] = await Promise.all([
+					api.get(`/project/${projectId}`),
+					api.get(`/file/${projectId}/all_files`)
+				]);
 
+				const projectFiles = fileRes.data;
 
-	const getAnalysis = async(file_id) =>{
-		try{
-			const res = await api.get(`/${projectId}/${file_id}/get-all-analysis`);
-			setAnalysisByFile(prev => ({
-				...prev,
-				[file_id]:res.data
-			}));
+				const analysisResults = await Promise.all(
+					projectFiles.map((file)=>
+						api.get(`/analyse/${projectId}/${file.file_id}/get-all-analysis`)
+				)
+			);
+
+				const groupedAnalyses = {};
+				projectFiles.forEach((file, index) => {
+					groupedAnalyses[file.id] = analysisResults[index].data;
+				});
+
+				if ( !cancelled) {
+					setProj(projRes.data);
+					setFiles(projectFiles);
+					setAnalysesByFile(groupedAnalyses);
+				}
 		} catch(err){
-			alert(err);
-			console.log(err);
+			console.error(err);
+			if (!cancelled) {
+				setError("Unable to load project information.");
+			}
+		} finally {
+			if (!cancelled){
+				setLoading(false);
+			}
 		}
-		
 	};
+	loadProject();
+	return () => {
+		cancelled = true;
+	};
+	}, [projectId]);
+
 
 	const handleFileDelete = async()=>{
 		try{
 			await api.delete(`file/${projectId}/${deleteFile}/delete`);
-			setFiles(prev =>
-                prev.filter(file => file.id !== deleteFile)
+			setFiles((prev) =>
+                prev.filter((file) => file.id !== deleteFile)
             );
+
+            setAnalysesByFile( (prev) =>{
+            	const updated = {...prev};
+            	delete updated[deleteFile];
+            	return updated;
+            });
+
 			setDeleteFile(null);
 		} catch(err){
 			alert(err);
@@ -79,33 +104,43 @@ function ProjPage(){
 	}
 
 
-useEffect(()=>{
-	getProj();
-	getFiles();
-},[projectId]);
+if (loading) {
+	return (
+		<div className= "min-h-screen flex justify-center items-center"
+			style= {{ backgroundColor: colours.pageBg}}>
 
+			<p className="text-2xl font-bold" style={{ color: colours.heading, 
+				fontFamily: "Georgia,serif"}}>
+				Loading Project ...
+			</p>
+		</div>
 
-useEffect(()=>{
-	files.forEach(file=> {
-		getAnalysis(file.id);
-	});
-},[files]);
-
-
+	);
+}
+if (error) {
+        return (
+            <div
+                className="min-h-screen flex justify-center items-center"
+                style={{ backgroundColor: colours.pageBg }}
+            >
+                <p className="text-red-600 font-semibold">
+                    {error}
+                </p>
+            </div>
+        );
+    }
 
 return (
-
-
 <div className= "min-h-screen" style = {{ backgroundColor: colours.pageBg}}>
 	<h1 className="text-lg font-bold absolute top-6 right-6" style={{ color: colours.heading, 
 		fontFamily: "Georgia, Times New Roman, serif", fontStyle: "Italic",
 		opacity: 0.8}}>
-		{proj.name}
+		{proj?.name}
 	</h1>
 	<div className="flex flex-col justify-center items-center p-12">
 
-	{ files.map((f )=> (
-		<div key={f.id} className="bg-#FFDC73 rounded-2xl p-6 mb-8 shadow-md">
+	{ files.map((f)=> (
+		<div key={f.file_id} className="bg-#FFDC73 rounded-2xl p-6 mb-8 shadow-md">
 			<h3 className="text-sm font-semibold" style={{ color: colours.heading, 
 			fontFamily: "Georgia,serif"}}>
 			{f.name}
@@ -115,7 +150,7 @@ return (
 				<div className=" bg-gray-300 flex-1 min-w-0 max-h-[350px] 
 					overflow-y-auto space-y-4 p-4">
 
-					{ (analysesByFile[f.id] ?? []).map((analysis) =>(
+					{ (analysesByFile[f.file_id] ?? []).map((analysis) =>(
 
 						<div key={analysis.id} className="flex flex-col">
 							<h4 className="text-black text-sm font-bold mb-4"
@@ -133,14 +168,14 @@ return (
 								<button type="button" onClick = { ()=> setSelectedAnalysis(analysis) }
 									className="text-black underline mt-4
 									cursor-pointer" style={{fontFamily: "Georgia,serif"}}> 
-								> View Refactored Code 
+								View Refactored Code 
 								</button>
 						</div>
 						
 						))}
 				</div>
 			<div className = "flex flex-col justify-center gap-3">
-				<button type="button" onClick = { navigate(`/analysis/${projectId}/${f.id}`)} 
+				<button type="button" 
 					className= "rounded-full text-white p-2" style={{backgroundColor:
 						colours.heading, fontFamily: "Georgia,serif"}}>
 					New Analysis
@@ -181,8 +216,8 @@ return (
 				</button>
 				<h2 className="text-lg font-semibold mb-4"
 				style={{backgroundColor:
-						colours.heading, fontFamily: "Georgia,serif"}}
-					> Sure you want to delete file?
+						colours.heading, fontFamily: "Georgia,serif"}}>
+					Sure you want to delete file?
 				</h2>
 
 				<div className="flex gap-4">
@@ -199,11 +234,8 @@ return (
 				</div>
 			</div>
 		</div>
-		)}§
+		)}
 </div>
-
-
-
 
 );
 

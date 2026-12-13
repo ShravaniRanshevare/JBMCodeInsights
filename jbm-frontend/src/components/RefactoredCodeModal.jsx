@@ -32,13 +32,15 @@ function RefactoredCodeModal ( { code_model ,onClose }){
                 </pre>
 
                 <div className = "flex gap-4">
-                	<p className="font-semibold text-lg" style= {{fontFamily: "Georgia,serif"}}>
+                	<div className="rounded-xl shadow-lg 
+                		font-semibold text-lg bg-white" style= {{fontFamily: "Georgia,serif"}}>
                 		Complexity After Refactorisation : {coco}
-                	</p>
+                	</div>
 
-                	<p className="font-semibold text-lg" style= {{fontFamily: "Georgia,serif"}}>
+                	<div className="rounded-xl shadow-lg 
+                		font-semibold text-lg bg-white" style= {{fontFamily: "Georgia,serif"}}>
                 		Maintainability After Refactorisation : {maintain}
-                	</p>
+                	</div>
 
                </div>
             </div>
