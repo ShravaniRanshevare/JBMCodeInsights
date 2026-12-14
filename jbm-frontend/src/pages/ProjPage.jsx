@@ -1,7 +1,7 @@
 import api from "../services/api";
 import {useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import RefactoredCodeModal from "../components/RefactoredCodeModal";
+//import RefactoredCodeModal from "../components/RefactoredCodeModal";
 
 const colours = {
 	pageBg: "#FFF8D6",
@@ -19,10 +19,17 @@ function ProjPage(){
 	const [proj, setProj] = useState(null);
 	const [files,setFiles] = useState([]);
 
-	const [deleteFile,setDeleteFile] = useState(0);
+	const [deleteFile,setDeleteFile] = useState("");
 
 	const [analysesByFile,setAnalysesByFile] = useState({});
 	const [selectedAnalysis, setSelectedAnalysis] = useState(null);
+
+
+	const [code,setCode] = useState("");
+	const [coco,setCoco] = useState(0.0);
+	const [maintain,setMaintain] = useState(0.0);
+	const [generated,setGenerated] = useState(Date);
+
 	// a function that would return analysis per file and proj id
 
 	useEffect ( () => {
@@ -47,7 +54,7 @@ function ProjPage(){
 
 				const groupedAnalyses = {};
 				projectFiles.forEach((file, index) => {
-					groupedAnalyses[file.id] = analysisResults[index].data;
+					groupedAnalyses[file.file_id] = analysisResults[index].data;
 				});
 
 				if ( !cancelled) {
@@ -95,8 +102,11 @@ function ProjPage(){
 
 	const getRefCode = async()=>{
 		try{
-			const res = await api.get(`/refactor/${selectedAnalysis.id}/all_ref`);
-			return res.data;
+			const code_model = await api.get(`/refactor/${selectedAnalysis.id}/all_ref`);
+			setCode(code_model.refactored_code);
+			setCoco(code_model.complexity_after);
+			setMaintain(code_model.maintainability_after);
+			setGenerated(code_model.generated_at);
 		}catch(err){
 			alert(err);
 			console.log(err);
@@ -132,58 +142,67 @@ if (error) {
 
 return (
 <div className= "min-h-screen" style = {{ backgroundColor: colours.pageBg}}>
-	<h1 className="text-lg font-bold absolute top-6 right-6" style={{ color: colours.heading, 
-		fontFamily: "Georgia, Times New Roman, serif", fontStyle: "Italic",
-		opacity: 0.8}}>
+	<button type="button" className="absolute top-1 left-55 font-bold text-md cursor-pointer" 
+		onClick= {()=> navigate("/prevprojs")}
+		style = {{ fontFamily: "Georgia,serif", color: colours.heading, opacity: 0.8}}>
+		{ "<" }
+	</button>
+	<h1 className="text-lg font-bold text-center p-2" style={{ color: colours.heading, 
+		fontFamily: "Georgia, Times New Roman, serif", fontStyle: "Italic"}}>
 		{proj?.name}
 	</h1>
-	<div className="flex flex-col justify-center items-center p-12">
+	<div className="flex flex-col justify-center items-center gap-3">
 
 	{ files.map((f)=> (
-		<div key={f.file_id} className="bg-#FFDC73 rounded-2xl p-6 mb-8 shadow-md">
-			<h3 className="text-sm font-semibold" style={{ color: colours.heading, 
+		<div key={f.file_id} className="rounded-2xl p-8 shadow-md w-[800px]">
+			<h3 className="text-sm font-semibold mb-6" style={{ color: "#6E3000", 
 			fontFamily: "Georgia,serif"}}>
-			{f.name}
+			{f.file_name}
 			</h3>
 
-			<div className="flex gap-8">
-				<div className=" bg-gray-300 flex-1 min-w-0 max-h-[350px] 
-					overflow-y-auto space-y-4 p-4">
+			<div className="flex gap-1">
+				<div className="p-4 rounded-xl bg-[#FFDC73] flex-1 
+					gap-3 w-[750px] h-[160px] 
+					overflow-y-auto space-y-4 " style={{ opacity: 0.8}}>
 
 					{ (analysesByFile[f.file_id] ?? []).map((analysis) =>(
 
-						<div key={analysis.id} className="flex flex-col">
-							<h4 className="text-black text-sm font-bold mb-4"
+						<div key={analysis.id} className="flex flex-col ">
+							<h4 className="text-[#6E3000] text-sm font-bold mb-4"
 								style={{fontFamily: "Georgia,serif"}}>
 								Analysis {analysis.id} .
 							</h4>
 
-								<p style={{fontFamily: "Georgia,serif"}}> Complexity Score: {analysis.complexity_score} </p>
+								<p className="text-[#6E3000] "
+									style={{fontFamily: "Georgia,serif"}}> 
+									Complexity Score: {analysis.complexity_score} </p>
 							
-								<p style={{fontFamily: "Georgia,serif"}}> 
+								<p className="text-[#6E3000] "
+									style={{fontFamily: "Georgia,serif"}}> 
 									Maintainability Score: {analysis.maintainability_score}</p>
 							
-								<p style={{fontFamily: "Georgia,serif"}}> Retries: {analysis.retries}</p>
+								<p className="text-[#6E3000]"
+									style={{fontFamily: "Georgia,serif"}}> Retries: {analysis.retries}</p>
 							
 								<button type="button" onClick = { ()=> setSelectedAnalysis(analysis) }
-									className="text-black underline mt-4
-									cursor-pointer" style={{fontFamily: "Georgia,serif"}}> 
+									className="text-[#6E3000] underline mt-4 cursor-pointer" style={{fontFamily: "Georgia,serif"}}> 
 								View Refactored Code 
 								</button>
 						</div>
 						
 						))}
 				</div>
-			<div className = "flex flex-col justify-center gap-3">
+			<div className = "rounded-xl flex flex-col justify-center gap-3" style= {{ backgroundColor: "#FFDC73",
+				opacity: 0.8}}>
 				<button type="button" 
 					className= "rounded-full text-white p-2" style={{backgroundColor:
-						colours.heading, fontFamily: "Georgia,serif"}}>
+						"#6E3000", fontFamily: "Georgia,serif", opacity: 0.8}}>
 					New Analysis
 				</button>
 
-				<button type="button" onClick = {()=>{ setDeleteFile(f.id)}} 
+				<button type="button" onClick = {()=>{ setDeleteFile(f.file_id)}} 
 					className= "rounded-full text-white p-2" style={{backgroundColor:
-						"#FF0000", fontFamily: "Georgia,serif"}}>
+						"#FF0000", fontFamily: "Georgia,serif",opacity: 0.7}}>
 					Delete File
 				</button>
 			</div>
@@ -198,27 +217,63 @@ return (
 	{ /* refactored code modal */}
 	{ selectedAnalysis && (
 
-		<RefactoredCodeModal code_model = { getRefCode }
-			onClose={()=> setSelectedAnalysis(null)}
-			/>
+		<div className="fixed inset-0 bg-black/40 flex justify-center
+			items-center z-50 p-4">
+			<div className=" relative bg-[#FFF8D6] rounded-xl shadow-lg flex flex-col
+				p-8 w-[600px] h-[450px] p-10">
+				<button type="button" onClick={()=> setSelectedAnalysis(null)} className="absolute top-0 right-6
+					text-xl text-[#6E3000] font-semibold">
+					X
+				</button>
+
+				<h2 className="text-xl text-center font-bold mb-6 text-[#6E3000]" 
+					style= {{fontFamily: "Georgia,serif"}}>
+                    Refactored Code :
+                </h2>
+                <p className="text-sm text-center font-bold mb-6 text-[#6E3000]"
+                style= {{fontFamily: "Georgia,serif"}}> Generated at {generated} </p>
+
+                <pre className="bg-[#FFDC73] rounded-xl p-6 overflow-auto-y
+                	flex-1 min-h-0 text-sm text-black text-center text-[#6E3000]" 
+                	style = {{ opacity:0.7, fontFamily: "JetBrains Mono"}}>
+                		<code>{code || "No refactored code available."}</code>
+                </pre>
+
+                <div className = "flex gap-4 items-center justify-center p-10">
+                	<div className="rounded-xl shadow-lg 
+                		font-semibold text-sm bg-white w-[270px] h-[50px]
+                		text-[#6E3000] p-2" style= {{fontFamily: "Georgia,serif"}}>
+                		Complexity After Refactorisation : {coco}
+                	</div>
+
+                	<div className="rounded-xl shadow-lg 
+                		font-semibold text-sm bg-white w-[260px] h-[50px]
+                		text-[#6E3000] p-2"  style= {{fontFamily: "Georgia,serif"}}>
+                		Maintainability After Refactorisation : {maintain}
+                	</div>
+
+               </div>
+            </div>
+        </div>
+
 	)}
 
 	{/* delete file modal */}
 	{ deleteFile && (
 
-		<div className="fixed inset bg-black/40 flex justify-center items-center
+		<div className="fixed inset-0 bg-black/40 flex justify-center items-center
 			z-50 p-4">
 			<div className="relative rounded-xl shadow-lg bg-[#FFF8D6] flex 
-				flex-col justify-center items-center">
-				<button type="button" className="absolute top-6 right-6 text-lg text-#6E3000"
+				flex-col justify-center items-center w-[300px] h-[150px]">
+				<button type="button" className="absolute top-0 right-6 text-lg text-#6E3000"
 					onClick={()=>setDeleteFile(null)}>
 					X
 				</button>
-				<h2 className="text-lg font-semibold mb-4"
-				style={{backgroundColor:
+				<h1 className="text-lg text-center font-semibold mb-4"
+				style={{color:
 						colours.heading, fontFamily: "Georgia,serif"}}>
 					Sure you want to delete file?
-				</h2>
+				</h1>
 
 				<div className="flex gap-4">
 					<button type="button" onClick = {()=>{ setDeleteFile(null)}} 
