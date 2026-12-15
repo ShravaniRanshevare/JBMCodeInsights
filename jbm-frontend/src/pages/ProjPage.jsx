@@ -20,6 +20,7 @@ function ProjPage(){
 	const [files,setFiles] = useState([]);
 
 	const [deleteFile,setDeleteFile] = useState("");
+	const [ showRef, setShowRef ] = useState(false);
 
 	const [analysesByFile,setAnalysesByFile] = useState({});
 	const [selectedAnalysis, setSelectedAnalysis] = useState(null);
@@ -100,13 +101,14 @@ function ProjPage(){
 		}
 	};
 
-	const getRefCode = async()=>{
+	const getRefCode = async(id)=>{
 		try{
-			const code_model = await api.get(`/refactor/${selectedAnalysis.id}/all_ref`);
-			setCode(code_model.refactored_code);
-			setCoco(code_model.complexity_after);
-			setMaintain(code_model.maintainability_after);
-			setGenerated(code_model.generated_at);
+			const code_model = await api.get(`/refactor/${projectId}/${id}/all_ref`);
+			setCode(code_model.data.refactored_code);
+			setCoco(code_model.data.complexity_after);
+			setMaintain(code_model.data.maintainability_after);
+			setGenerated(code_model.data.generated_at);
+			setShowRef(true);
 		}catch(err){
 			alert(err);
 			console.log(err);
@@ -184,8 +186,12 @@ return (
 								<p className="text-[#6E3000]"
 									style={{fontFamily: "Georgia,serif"}}> Retries: {analysis.retries}</p>
 							
-								<button type="button" onClick = { ()=> setSelectedAnalysis(analysis) }
-									className="text-[#6E3000] underline mt-4 cursor-pointer" style={{fontFamily: "Georgia,serif"}}> 
+								<button type="button" onClick = { ()=> 
+									getRefCode(analysis.id)
+									
+								}
+									className="text-[#6E3000] underline mt-4 cursor-pointer" 
+									style={{fontFamily: "Georgia,serif"}}> 
 								View Refactored Code 
 								</button>
 						</div>
@@ -215,14 +221,16 @@ return (
 	</div>
 
 	{ /* refactored code modal */}
-	{ selectedAnalysis && (
+	{ showRef && (
 
 		<div className="fixed inset-0 bg-black/40 flex justify-center
 			items-center z-50 p-4">
-			<div className=" relative bg-[#FFF8D6] rounded-xl shadow-lg flex flex-col
-				p-8 w-[600px] h-[450px] p-10">
-				<button type="button" onClick={()=> setSelectedAnalysis(null)} className="absolute top-0 right-6
-					text-xl text-[#6E3000] font-semibold">
+			<div className=" relative bg-[#FFF8D6] rounded-xl shadow-lg flex flex-col 
+				justify-center items-center
+				p-8 w-[600px] h-[450px] p-10 gap-3">
+				<button type="button" onClick={()=> setShowRef(false)} className="absolute top-0 right-6
+					text-xl text-[#6E3000] font-semibold
+					cursor-pointer">
 					X
 				</button>
 
@@ -233,22 +241,25 @@ return (
                 <p className="text-sm text-center font-bold mb-6 text-[#6E3000]"
                 style= {{fontFamily: "Georgia,serif"}}> Generated at {generated} </p>
 
-                <pre className="bg-[#FFDC73] rounded-xl p-6 overflow-auto-y
-                	flex-1 min-h-0 text-sm text-black text-center text-[#6E3000]" 
-                	style = {{ opacity:0.7, fontFamily: "JetBrains Mono"}}>
-                		<code>{code || "No refactored code available."}</code>
+                <pre className=" flex flex-col justify-center items-center
+                	w-[500px] h-[300px] bg-[#FFDC73] rounded-xl p-6 overflow-y-auto
+                	min-h-0 text-sm text-black text-center text-[#6E3000]" 
+                			style = {{ opacity:0.7, fontFamily: "JetBrains Mono"}} >
+                		<code>{code || "No refactorisations available"}</code>
                 </pre>
 
                 <div className = "flex gap-4 items-center justify-center p-10">
-                	<div className="rounded-xl shadow-lg 
-                		font-semibold text-sm bg-white w-[270px] h-[50px]
-                		text-[#6E3000] p-2" style= {{fontFamily: "Georgia,serif"}}>
+                	<div className="rounded-xl shadow-lg font-semibold text-sm 
+                		bg-[#FFDC73] w-[270px] h-[50px] 
+                		text-[#6E3000] p-2" style= {{fontFamily: "Georgia,serif",
+                			opacity:0.9}}>
                 		Complexity After Refactorisation : {coco}
                 	</div>
 
                 	<div className="rounded-xl shadow-lg 
-                		font-semibold text-sm bg-white w-[260px] h-[50px]
-                		text-[#6E3000] p-2"  style= {{fontFamily: "Georgia,serif"}}>
+                		font-semibold text-sm bg-[#FFDC73] w-[260px] h-[50px]
+                		text-[#6E3000] p-2"  style= {{fontFamily: "Georgia,serif",
+                		opacity:0.9}}>
                 		Maintainability After Refactorisation : {maintain}
                 	</div>
 
@@ -264,8 +275,9 @@ return (
 		<div className="fixed inset-0 bg-black/40 flex justify-center items-center
 			z-50 p-4">
 			<div className="relative rounded-xl shadow-lg bg-[#FFF8D6] flex 
-				flex-col justify-center items-center w-[300px] h-[150px]">
-				<button type="button" className="absolute top-0 right-6 text-lg text-#6E3000"
+				flex-col justify-center items-center w-[400px] h-[150px]">
+				<button type="button" className="absolute top-0 right-6 text-sm text-#6E3000
+					cursor-pointer"
 					onClick={()=>setDeleteFile(null)}>
 					X
 				</button>
@@ -277,12 +289,12 @@ return (
 
 				<div className="flex gap-4">
 					<button type="button" onClick = {()=>{ setDeleteFile(null)}} 
-					className= "rounded-full text-white p-2" style={{backgroundColor:
+					className= "rounded-full text-white p-2 w-[100px]" style={{backgroundColor:
 						colours.heading, fontFamily: "Georgia,serif"}}>
 					Go Back
 					</button>
 					<button type="button" onClick = {handleFileDelete} 
-					className= "rounded-full text-white p-2" style={{backgroundColor:
+					className= "rounded-full text-white p-2 w-[100px]" style={{backgroundColor:
 						"#FF0000", fontFamily: "Georgia,serif"}}>
 					Delete File
 					</button>
