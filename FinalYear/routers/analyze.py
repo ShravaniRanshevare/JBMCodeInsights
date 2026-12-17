@@ -366,7 +366,19 @@ async def get_best_scores(db:db_dependency, user: user_dependency):
         best_maintain = max (best_complex,a.maintainability_score)
     
     return { "best_c_score": best_complex, "best_m_score": best_maintain}
+
+@router.get("/{analysis_id}/metrics",status_code= status.HTTP_200_OK)
+async def get_metrics(analysis_id:int, db:db_dependency, user: user_dependency):
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated, log back in")
     
+    analysis_obj = db.get(Analysis).filter(Analysis.id == analysis_id).first()
+    if not analysis_obj:
+        raise HTTPException(status_code=404, detail=" No such analysis made")
+    metrics_obj = db.get(Metrics).filter(Metrics.analysis_id == analysis_id).first()
+    if not metrics_obj:
+        raise HTTPException(status_code=404, detail=" No such metrics available")
+    return metrics_obj
     
     
     

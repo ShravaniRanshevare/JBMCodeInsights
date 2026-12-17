@@ -41,6 +41,49 @@
 	animation-duration: 10s;
 }
 
+.marks{
+	position: absolute;
+	font-size: 4rem;
+	opacity: 0.6;
+	animation: floatZoom 7s ease-in-out infinite;
+}
+
+.m1 {
+	top: 7%;
+	left: 30%;
+}
+
+.m2{
+	top: 8%;
+	right: 15%;
+	animation-duration: 8s;
+}
+
+.m3{
+	bottom: 16%;
+	left: 16%;
+	animation-duration: 6s;
+}
+
+
+.m4{
+	top: 60%;
+	right: 18%;
+	animation-duration: 9s;
+}
+
+.m5{
+	bottom: 20%;
+	left: 60%;
+	animation-duration: 5s;
+}
+
+.m6{
+	top: 40%;
+	left: 20%;
+	animation-duration: 10s;
+}
+
 
 @keyframes floatZoom{
 	0%{

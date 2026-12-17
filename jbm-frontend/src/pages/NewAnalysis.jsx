@@ -142,19 +142,27 @@ useEffect(()=>{
 			<div className="glass glass5"> 🔍 </div>
 			<div className="glass glass6"> 🔍 </div>
 
+			<div className="marks m1"> 💯 </div>
+			<div className="marks m2"> 💯 </div>
+			<div className="marks m3"> 💯 </div>
+			<div className="marks m4"> 💯 </div>
+			<div className="marks m5"> 💯 </div>
+			<div className="marks m6"> 💯 </div>
+
 			<button type="button" onClick={ ()=> navigate(-1)}
 				className="absolute top-1 left-55 font-bold text-md cursor-pointer"
 				style={{ color: colours.heading}}>
 				{"<"}
 			</button>
-			<div className="flex flex-col justify-center items-center gap-10">
+			<div className="flex flex-col justify-center items-center gap-16 pt-12 pb-20">
 				<h1 className="text-center font-bold text-2xl mb-10 p-4 " style={{
 				fontFamily: "Georgia,serif", color: colours.heading, opacity:0.8}}>
 				Gain Insights On Your Code
 				</h1>
-				<div className="flex">
+				<div className="flex items-start justify-center gap-12 w-full max-w-6xl">
 					{/* be inside a div */}
-				<div className=" flex flex-col justify-center items-center gap-10">
+				<div className="flex flex-col items-center justify-between gap-20
+					min-h-[550px]">
 				<div className="flex justify-center gap-4 ">
 						<div className="flex flex-col gap-2">
 							<button type="button" onClick={ ()=> {setShowProjs(true)} } className="
@@ -220,7 +228,7 @@ useEffect(()=>{
 
 					<button type="button" 
 						disabled = { !projectId || !fileId }
-						className="rounded-full shadow-lg text-lg font-bold w-[200px] h-[50px] p-4 cursor-pointer
+						className="rounded-full shadow-lg text-lg font-bold w-[210px] h-[50px] p-4 cursor-pointer
 						disabled:opacity-0 disabled:cursor-not-allowed" 
 						style={{ color: colours.heading, backgroundColor: "#FFDC73" , fontFamily: "Georgia,serif"
 						, opacity:0.8}} 
@@ -228,60 +236,102 @@ useEffect(()=>{
 					> Gain Insights 👁️
 					</button>
 				</div>
+				<div className="border-l-2 border-[#6E3000]
+					self-stretch" style={{opacity:0.8}}/>
 				<div>
 				{/* keeping this aside */}
 
-				{ showRes && ( 
-				<>
-				<div className="bg-[#FFDC73] rounded-xl shadow-lg p-8 flex flex-col w-[500px] h-[210px]
-					 gap-3" style={{ opacity:0.8}}>
-					 
-					<p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3" 
-						style= {{ fontFamily: "Georgia,serif",
-						color: colours.heading}}>  Analysis ID : {analysisId} </p>
-					<p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3" 
-						style= {{ fontFamily: "Georgia,serif",
-						color: colours.heading}}>  Complexity Score : {complexity} </p>
-					<p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3" 
-						style= {{ fontFamily: "Georgia,serif",
-						color: colours.heading}}>  Complexity Category : {cocoCategory} </p>
-					<p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3" 
-						style= {{ fontFamily: "Georgia,serif",
-						color: colours.heading}}>  Maintainability Score : {maintainability} </p>
-					<p className="text-md font-semibold border-b border-[#6E3000] px-4 py-4" 
-						style= {{ fontFamily: "Georgia,serif",
-						color: colours.heading}}>  Maintainability Category : {maintainCategory} </p>
-					<p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3" 
-						style= {{ fontFamily: "Georgia,serif",
-						color: colours.heading}}>  Code Smells Penalty Score: {penalty} </p>
-					
-				</div>
+				{showRes && (
+				    <div className="flex flex-col gap-10">
 
-				<div className="flex justify-center gap-5">
-					<button type="button" className= "rounded-xl bg-white text-[#FFDC73] font-bold p-4 text-md
-						w-[200px] shadow-lg"
-						style= {{ fontFamily: "Georgia,serif"}}> See Individual Metrics </button>
-					<button type="button" className= "rounded-xl bg-white text-[#FFDC73] font-bold p-4 text-md
-						w-[200px] shadow-lg"
-						style= {{ fontFamily: "Georgia,serif"}}> Seek Improvement </button>
-				</div>
-			</>
-				)}
+				        {/* Analysis Results */}
+				        <div
+				            className="bg-[#FFDC73] rounded-xl shadow-lg
+				                       w-[500px] h-[400px] flex flex-col justify-between"
+				            style={{ opacity: 0.8 , padding: "32px"}}
+				        >
+				            
+
+				                <p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3"
+				                    style={{ fontFamily: "Georgia, serif", color: colours.heading }}>
+				                    Analysis ID : {analysisId}
+				                </p>
+
+				                <p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3"
+				                    style={{ fontFamily: "Georgia, serif", color: colours.heading }}>
+				                    Complexity Score : {complexity}
+				                </p>
+
+				                <p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3"
+				                    style={{ fontFamily: "Georgia, serif", color: colours.heading }}>
+				                    Complexity Category : {cocoCategory}
+				                </p>
+
+				                <p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3"
+				                    style={{ fontFamily: "Georgia, serif", color: colours.heading }}>
+				                    Maintainability Score : {Number(maintainability).toFixed(1)}
+				                </p>
+
+				                <p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3"
+				                    style={{ fontFamily: "Georgia, serif", color: colours.heading }}>
+				                    Maintainability Category : {maintainCategory}
+				                </p>
+
+				                <p className="text-md font-semibold border-b border-[#6E3000] px-4 py-3"
+				                    style={{ fontFamily: "Georgia, serif", color: colours.heading }}>
+				                    Code Smells Penalty Score : {penalty}
+				                </p>
+
+				            
+				        </div>
+
+				        {/* Action Buttons */}
+				        <div className="flex justify-center gap-5">
+
+				            <button
+				                type="button"
+				                className="rounded-xl bg-white text-[#FFDC73] font-bold p-4 text-md w-[200px] shadow-lg"
+				                style={{ fontFamily: "Georgia, serif" }}
+				            >
+				                See Individual Metrics
+				            </button>
+
+				            <button
+				                type="button"
+				                className="rounded-xl bg-white text-[#FFDC73] font-bold p-4 text-md w-[200px] shadow-lg"
+				                style={{ fontFamily: "Georgia, serif" }}
+				            >
+				                Seek Improvement
+				            </button>
+
+				        </div>
+
+				    </div>
+)}
 				
 
 	{ createProj && (
 		<div className="fixed inset-0 bg-black/40 flex justify-center items-center
 			z-50 p-12">
-			<div className="w-[300px] h-[200px] rounded-xl flex flex-col
-				justify-center items-center gap-3" 
+			<div className="relative w-[400px] h-[300px] rounded-xl flex flex-col
+				justify-center items-center gap-7" 
 				style={{backgroundColor: colours.pageBg}}>
-				<label className="font-semibold text-md text-center"
-					style={{ color: colours.heading}} > Enter Project Name </label>
+				<button type="button" onClick={()=> setCreateProj(false)}
+					className="absolute top-0 right-2 font-bold text-md " 
+					style={{ color: colours.heading,
+						fontFamily: "Georgia,serif"}}> X </button>
+				<label className="font-semibold text-lg text-center"
+					style={{ color: colours.heading,
+						fontFamily: "Georgia,serif"}} > Enter Project Name </label>
+
 				<input type="text" value= {projName} onChange={(e) => { setProjName(e.target.value)}}
-					className="rounded-xl bg-[#FFDC73] text-white p-4" placeholder=
-					"Project Name" />
+					className="rounded-xl bg-[#FFDC73] text-center
+					text-white p-4
+					w-[250px] h-[70px] " placeholder=
+					"Project Name"  style={{ fontFamily: "Georgia,serif"}} />
 				<button type="button" onClick={ createProject} 
-					className="rounded-xl bg-[#FFDC73] text-white p-4"> Create Project </button>
+					className="rounded-xl bg-white text-[#FFDC73] p-4
+					w-[100px]" style={{ fontFamily: "Georgia,serif"}} > Create Project </button>
 			</div>
 		</div>
 
@@ -292,17 +342,28 @@ useEffect(()=>{
 
 		<div className="fixed inset-0 bg-black/40 flex justify-center
 			items-center z-50 p-12">
-			<div className="flex flex-col w-[300px] h-[200px] justify-center
-				items-center gap-3">
-				<label className="font-semibold text-md text-center"
-					style={{ color: colours.heading}} > Upload File - Only Python</label>
+			<div className="relative w-[400px] h-[300px] rounded-xl flex flex-col
+				justify-center items-center gap-7" 
+				style={{backgroundColor: colours.pageBg}}>
+				<button type="button" onClick={()=> setNewFile(false)}
+					className="absolute top-0 right-2 text-md font-bold"
+					style={{ color: colours.heading ,
+						fontFamily: "Georgia,serif"}}> X </button>
+				<label className="font-semibold text-lg text-center"
+					style={{ color: colours.heading,
+					fontFamily: "Georgia,serif"}} > Upload File - Only Python</label>
 				<input type="file" accept = ".py"
 					onChange={(e) => { setFileobj(e.target.files[0] ?? null)}}
-					className="rounded-xl bg-[#FFDC73] text-white p-4"/>
+					className="rounded-xl bg-[#FFDC73] text-white p-4
+					w-[250px] h-[60px]" style={{ fontFamily: "Georgia,serif"}}/>
 				<button type="button" onClick={()=> { setNewFile(false)}} 
-					className="rounded-xl bg-[#FFDC73] text-white p-4"> Close </button>
+					className="rounded-xl bg-white text-[#FFDC73] p-4
+					w-[100px] h-[50px] font-bold" style={{ fontFamily: "Georgia,serif"}}
+				> Close </button>
 				<button type="button" onClick={ handlefileUpload } 
-					className="rounded-xl bg-[#FFDC73] text-white p-4"> Confirm </button>
+					className="rounded-xl bg-white text-[#FFDC73] p-4
+					w-[100px] h-[50px] font-bold"
+				style={{ fontFamily: "Georgia,serif"}}> Confirm </button>
 			</div>
 		</div>
 	)
