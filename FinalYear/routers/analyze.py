@@ -243,18 +243,18 @@ async def analyze_source_code(astTree,proj_id,db:db_dependency,file_id = None, a
         score_model = {"file_id" : file_id,  #every analysis entry needs file path
                        "analysis_id": analysis_id,
                         "complexity_score" : final_Complex_score,
-                       "complexity category": complex_category,
+                       "complexity_category": complex_category,
                        "maintainability_score" : final_Maintain_score,
-                       "maintainability category": maintain_category,
-                       "penalty score for code smells": penalty}
+                       "maintainability_category": maintain_category,
+                       "penalty_score_for_code_smells": penalty}
     else:
         score_model = {
             "analysis_id": analysis_id,
             "complexity_score" : final_Complex_score,
-            "complexity category": complex_category,
+            "complexity_category": complex_category,
             "maintainability_score" : final_Maintain_score,
-            "maintainability category": maintain_category,
-            "penalty score for code smells": penalty}
+            "maintainability_category": maintain_category,
+            "penalty_score_for_code_smells": penalty}
     
     return score_model
     

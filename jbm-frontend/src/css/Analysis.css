@@ -1,0 +1,61 @@
+.glass{
+	position: absolute;
+	font-size: 4rem;
+	opacity: 0.6;
+	animation: floatZoom 7s ease-in-out infinite;
+}
+
+.glass1 {
+	top: 5%;
+	left: 20%;
+}
+
+.glass2{
+	top: 2%;
+	right: 10%;
+	animation-duration: 8s;
+}
+
+.glass3{
+	bottom: 18%;
+	left: 25%;
+	animation-duration: 6s;
+}
+
+
+.glass4{
+	top: 50%;
+	right: 10%;
+	animation-duration: 9s;
+}
+
+.glass5{
+	bottom: 5%;
+	left: 60%;
+	animation-duration: 5s;
+}
+
+.glass6{
+	bottom: 2%;
+	left: 85%;
+	animation-duration: 10s;
+}
+
+
+@keyframes floatZoom{
+	0%{
+		transform: translateY(0px) scale(0.5);
+		
+	}
+
+	50%{
+		transform: translateY(-15px) scale(1);
+		
+	}
+
+	100% {
+		transform: translateY(0px) scale(0.7);
+		
+	}
+}
+

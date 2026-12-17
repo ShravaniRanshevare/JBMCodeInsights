@@ -141,7 +141,7 @@ if (error) {
             </div>
         );
     }
-
+//add onClick for new analysis
 return (
 <div className= "min-h-screen" style = {{ backgroundColor: colours.pageBg}}>
 	<button type="button" className="absolute top-1 left-55 font-bold text-md cursor-pointer" 
@@ -199,7 +199,6 @@ return (
 						))}
 				</div>
 			<div className = "rounded-xl flex flex-col justify-center gap-3" 
-				onClick= {}
 				style= {{ backgroundColor: "#FFDC73", opacity: 0.8}}>
 				<button type="button" 
 					className= "rounded-full text-white p-2" style={{backgroundColor:
