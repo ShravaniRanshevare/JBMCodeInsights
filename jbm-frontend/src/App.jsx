@@ -8,6 +8,7 @@ import SignIn from "./pages/SignIn.jsx";
 import Profile from "./pages/Profile.jsx";
 import PrevProj from "./pages/prevProj.jsx";
 import ProjPage from "./pages/ProjPage.jsx";
+import NewAnalysis from "./pages/NewAnalysis.jsx";
 import { Routes, Route } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import { useNavigate } from "react-router-dom";
@@ -75,6 +76,15 @@ function App() {
           </ProtectedRoute>
         }
       />
+
+      <Route path="/analysis" element={
+        <ProtectedRoute>
+          <DashboardLayout>
+            <NewAnalysis />
+          </DashboardLayout>
+        </ProtectedRoute>
+      }
+    />
 
 
       </Routes>

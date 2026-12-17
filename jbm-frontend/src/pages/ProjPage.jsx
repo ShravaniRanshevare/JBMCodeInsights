@@ -198,8 +198,9 @@ return (
 						
 						))}
 				</div>
-			<div className = "rounded-xl flex flex-col justify-center gap-3" style= {{ backgroundColor: "#FFDC73",
-				opacity: 0.8}}>
+			<div className = "rounded-xl flex flex-col justify-center gap-3" 
+				onClick= {}
+				style= {{ backgroundColor: "#FFDC73", opacity: 0.8}}>
 				<button type="button" 
 					className= "rounded-full text-white p-2" style={{backgroundColor:
 						"#6E3000", fontFamily: "Georgia,serif", opacity: 0.8}}>
@@ -226,8 +227,8 @@ return (
 		<div className="fixed inset-0 bg-black/40 flex justify-center
 			items-center z-50 p-4">
 			<div className=" relative bg-[#FFF8D6] rounded-xl shadow-lg flex flex-col 
-				justify-center items-center
-				p-8 w-[600px] h-[450px] p-10 gap-3">
+				items-center
+				p-8 w-[600px] h-[700px] p-10 gap-3">
 				<button type="button" onClick={()=> setShowRef(false)} className="absolute top-0 right-6
 					text-xl text-[#6E3000] font-semibold
 					cursor-pointer">
@@ -241,10 +242,10 @@ return (
                 <p className="text-sm text-center font-bold mb-6 text-[#6E3000]"
                 style= {{fontFamily: "Georgia,serif"}}> Generated at {generated} </p>
 
-                <pre className=" flex flex-col justify-center items-center
-                	w-[500px] h-[300px] bg-[#FFDC73] rounded-xl p-6 overflow-y-auto
-                	min-h-0 text-sm text-black text-center text-[#6E3000]" 
-                			style = {{ opacity:0.7, fontFamily: "JetBrains Mono"}} >
+                <pre className="w-[500px] h-[500px] bg-[#FFDC73] rounded-xl p-6 
+                	overflow-y-auto text-sm text-black text-left text-[#6E3000]
+                	whitespace-pre shrink-0" 
+                	style = {{ opacity:0.7, fontFamily: "JetBrains Mono"}} >
                 		<code>{code || "No refactorisations available"}</code>
                 </pre>
 
